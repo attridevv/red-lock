@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       user: `${brief}\n\n<research_notes>\n${research.text}\n</research_notes>\n\n<urls_seen>\n${sourceList}\n</urls_seen>`,
       schema: DossierZ,
       meter,
-      effort: "low",
+      effort: "medium",
     });
     send({ t: "dossier", v: { ...dossier, researchedAt: new Date().toISOString() } });
   }, req);

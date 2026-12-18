@@ -21,7 +21,7 @@ Tell it the exam, the course and the date. Red Lock researches the exam on the w
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · `@anthropic-ai/sdk` (Claude Opus 5.5, adaptive thinking, structured outputs via zod, web search / web fetch server tools, server-side refusal fallback) · KaTeX math · Web Speech API narration. All progress is stored in the browser (`localStorage` key `redlock-v1`); export/import from the Evaluator page.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · `@anthropic-ai/sdk` (Claude Haiku 5.5 by default for low cost; set `REDLOCK_MODEL=claude-opus-5-5` or `claude-sonnet-5-5` for stronger answers; adaptive thinking, structured outputs via zod, web search / web fetch server tools, server-side refusal fallback) · KaTeX math · Web Speech API narration. All progress is stored in the browser (`localStorage` key `redlock-v1`); export/import from the Evaluator page.
 
 ## Run
 

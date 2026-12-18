@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       emit: send,
       meter,
       effort: "low",
-      maxTokens: m === "chat" ? 6000 : 1500,
+      maxTokens: m === "chat" ? 8000 : 4000,
       signal,
     });
   }, req);

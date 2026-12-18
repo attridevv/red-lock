@@ -4,11 +4,12 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
 
 /**
- * Model: Claude Opus 5.5 unless REDLOCK_MODEL says otherwise (e.g. claude-sonnet-5-5 or
- * claude-haiku-5-5 to spend less). Models that support it get the server-side refusal
- * fallback: a declined request is retried on a fallback model in the same call.
+ * Model: Claude Haiku 5.5 (Dev's choice, for the lowest spend) unless REDLOCK_MODEL says
+ * otherwise (e.g. claude-sonnet-5-5 or claude-opus-5-5 for stronger answers). Models that
+ * support it get the server-side refusal fallback; Haiku 5.5 has none, so a declined
+ * request surfaces as an error.
  */
-export const MODEL = process.env.REDLOCK_MODEL?.trim() || "claude-opus-5-5";
+export const MODEL = process.env.REDLOCK_MODEL?.trim() || "claude-haiku-5-5";
 const FALLBACK_OK = /^claude-(opus-5|opus-5-5|sonnet-5-5|fable-5-[12])$/.test(MODEL);
 const fallbackParams = FALLBACK_OK ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {};
 
@@ -35,7 +36,7 @@ export class Meter {
   u: Usage = { calls: 0, inTok: 0, outTok: 0, searches: 0, usd: 0 };
   add(model: string, usage: Anthropic.Beta.Messages.BetaUsage | undefined) {
     if (!usage) return;
-    const [pin, pout] = PRICES[model] ?? PRICES["claude-opus-5-5"];
+    const [pin, pout] = PRICES[model] ?? PRICES[MODEL] ?? PRICES["claude-opus-5-5"];
     const cacheRead = usage.cache_read_input_tokens ?? 0;
     const cacheWrite = usage.cache_creation_input_tokens ?? 0;
     const inTok = (usage.input_tokens ?? 0) + cacheRead + cacheWrite;

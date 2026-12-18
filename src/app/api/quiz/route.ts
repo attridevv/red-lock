@@ -17,7 +17,7 @@ export async function POST(req: Request) {
       user: `${ctxBlock(ctx)}\n\n${section ? `This is the "${section}" section of a full mock paper.\n` : ""}Write exactly ${n} questions.\nDifficulty mix: ${difficulty}.\nAllowed question types: ${types.join(", ")}.\nSpread them over these topics (use these topicIds):\n${topics.map((t) => `- ${t.id}: ${t.subject} / ${t.name} (${t.subtopics.join(", ")}). Asked like: ${t.pyqNote}`).join("\n")}${avoid?.length ? `\n\nAlready seen (do not repeat):\n${avoid.slice(0, 60).map((s) => `- ${s}`).join("\n")}` : ""}`,
       schema: QuizZ,
       meter,
-      effort: "low",
+      effort: "medium",
     }),
   );
 }
