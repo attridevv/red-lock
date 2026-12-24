@@ -2,7 +2,7 @@ import { aiEnabled, claudeJSON, claudeStream, ndjson, noKey } from "@/lib/ai";
 import { DossierZ } from "@/lib/schemas";
 import { DOSSIER_SYSTEM, RECON_SYSTEM } from "@/lib/prompts";
 
-export const maxDuration = 800;
+export const maxDuration = 300; // Vercel Hobby limit
 
 type Body = { exam: string; course: string; examDate: string; target: string; level: string; notes: string; today: string };
 
